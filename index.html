@@ -99,7 +99,7 @@ dialog .nut{background:linear-gradient(#cf2a48,#9c1430);color:#fff;box-shadow:in
 #thu .the{padding:0 clamp(22px,6vw,48px) 30px;text-align:left}
 .mep{height:16px;background:repeating-linear-gradient(115deg,#b5203a 0 18px,#0000 18px 36px,#1a5140 36px 54px,#0000 54px 72px);margin-bottom:26px}
 .tu{animation:hien .5s ease-out backwards}.het .tu{animation:none}@keyframes hien{from{opacity:0}}
-#ky{text-align:right}#ky .doi{font-size:27px}
+#thu-ten{outline:none}#ky{text-align:right}#ky .doi{font-size:27px}
 #anh{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:18px;margin-bottom:24px}
 figure{margin:0;padding:10px 10px 6px;background:#fffdf9;box-shadow:0 1px 2px #43112a55,0 8px 20px #43112a33}
 figure:nth-child(odd){transform:rotate(-1.5deg)}figure:nth-child(even){transform:rotate(1.5deg)}
@@ -138,7 +138,7 @@ figcaption{font:19px/1.4 "Patrick Hand",cursive;text-align:center;padding-top:6p
   <button class="nut" data-dong autofocus>Treo lại lên cây</button>
 </div></dialog>
 <dialog id="thu" aria-labelledby="thu-ten"><div class="mep"></div><div class="the">
-  <h2 id="thu-ten"></h2><div id="thu-chu"></div><p id="ky"></p><div id="anh"></div>
+  <h2 id="thu-ten" tabindex="-1"></h2><div id="thu-chu"></div><p id="ky"></p><div id="anh"></div>
   <button class="nut" data-dong>Gấp thư lại</button>
 </div></dialog>
 
@@ -173,7 +173,7 @@ ds.forEach((m,i)=>{ const b=document.createElement('button'); b.className='mon';
   $('cay').append(b) });
 function thap(){ if(sang)return; sang=true; C3?.thapDen(); if(C3&&!it){setTimeout(()=>$('keo').classList.remove('tat'),2600);setTimeout(()=>$('keo').classList.add('tat'),10000)}; xoay=it||!C3?0:2.4; capnhat() }
 function capnhat(){ const con=tong-mo.size, xong=con===0; $('chinh').hidden=!xong; $('dem').hidden=xong; $('dem').textContent=mo.size?`Còn ${con} món chưa mở`:'Chạm vào từng món treo trên cây' }
-$('chinh').onclick=()=>{ if(mo.size===tong&&sang)$('thu').showModal(); else thap() };
+$('chinh').onclick=()=>{ if(mo.size===tong&&sang){const t=$('thu');t.showModal();$('thu-ten').focus({preventScroll:true});t.scrollTop=0} else thap() };
 /* mở đủ sáu món: ngôi sao sáng, tên hai người hiện lên bằng chữ vàng */
 $('note').addEventListener('close',()=>{ if(mo.size<tong||xongRoi)return; xongRoi=true;
   const san=$('san').classList; san.add('xong'); $('chinh').textContent=`Mở lá thư gửi ${goi}`; if(!C3)return;
